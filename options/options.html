@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UNBOUND settings</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+</head>
+<body class="options">
+  <header class="brand">
+    <img src="../assets/wordmark-white.png" alt="UNBOUND" height="40">
+  </header>
+  <main>
+    <section aria-labelledby="welcome-h">
+      <h1 id="welcome-h">Make every website work your way</h1>
+      <p>Pick what helps you. UNBOUND changes each site you open to fit, and you can switch any single change on or off below. Your choices follow you to every device signed in to this browser.</p>
+      <label class="row"><input type="checkbox" id="enabled"> <span><strong>UNBOUND is on</strong></span></label>
+    </section>
+
+    <section aria-labelledby="p-h">
+      <h2 id="p-h">What helps you?</h2>
+      <div id="profiles" class="profiles cols" role="group" aria-labelledby="p-h"></div>
+    </section>
+
+    <section aria-labelledby="f-h">
+      <h2 id="f-h">Every change, one by one</h2>
+      <p class="hint">Ticked items are on. Changing one here overrides your profile for that item only.</p>
+      <div id="features" class="features"></div>
+      <p><button type="button" id="reset-overrides">Go back to my profile's choices</button></p>
+    </section>
+
+    <section aria-labelledby="s-h">
+      <h2 id="s-h">Text size</h2>
+      <label for="scale" class="row-label">Zoom pages to <output id="scale-out">125%</output></label>
+      <input type="range" id="scale" min="1" max="2" step="0.05">
+    </section>
+
+    <section aria-labelledby="sites-h">
+      <h2 id="sites-h">Sites where UNBOUND is off</h2>
+      <ul id="sites" class="sites"></ul>
+    </section>
+
+    <section aria-labelledby="mem-h">
+      <h2 id="mem-h">Remembered answers</h2>
+      <p class="hint">Kept only on this device. Passwords, card numbers, ID numbers and codes are never saved.</p>
+      <p id="mem-count">No saved answers.</p>
+      <button type="button" id="clear-answers">Delete all saved answers</button>
+    </section>
+
+    <section aria-labelledby="k-h">
+      <h2 id="k-h">Shortcuts and voice commands</h2>
+      <ul>
+        <li><strong>Alt+Shift+U</strong>: turn UNBOUND on or off for the current site.</li>
+        <li><strong>Alt+Shift+K</strong>: open the command bar. Type or press Voice and say a command.</li>
+        <li><strong>Alt+R</strong> (with Read aloud on): read the selected text, or the page.</li>
+        <li>Commands: "click 4", "click Book", "show numbers", "next field", "type London", "next step", "scroll down", "go back", "read page", "stop", "help".</li>
+      </ul>
+    </section>
+  </main>
+  <script src="../shared/api.js"></script>
+  <script src="../shared/profiles.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

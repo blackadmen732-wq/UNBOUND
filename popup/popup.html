@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UNBOUND</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+</head>
+<body class="popup">
+  <header class="brand">
+    <img src="../assets/wordmark-white.png" alt="UNBOUND" height="28">
+    <label class="switch">
+      <input type="checkbox" id="enabled" role="switch">
+      <span>On</span>
+    </label>
+  </header>
+
+  <main>
+    <section aria-labelledby="site-h" class="site">
+      <h2 id="site-h" class="sr-only">This page</h2>
+      <p id="report" class="report" aria-live="polite">Checking this page…</p>
+      <label class="row">
+        <input type="checkbox" id="site-on">
+        <span>Use UNBOUND on <strong id="host">this site</strong></span>
+      </label>
+    </section>
+
+    <section aria-labelledby="profiles-h">
+      <h2 id="profiles-h">What helps you?</h2>
+      <p class="hint">Pick one or more. You can change this any time.</p>
+      <div id="profiles" class="profiles" role="group" aria-labelledby="profiles-h"></div>
+    </section>
+
+    <section id="scale-box" hidden>
+      <label for="scale" class="row-label">Text size: <output id="scale-out">125%</output></label>
+      <input type="range" id="scale" min="1" max="2" step="0.05" value="1.25">
+    </section>
+
+    <section class="actions" aria-label="Quick actions">
+      <button type="button" id="cmd">Commands (Alt+Shift+K)</button>
+      <button type="button" id="read">Read this page aloud</button>
+      <button type="button" id="options">All settings</button>
+    </section>
+  </main>
+
+  <script src="../shared/api.js"></script>
+  <script src="../shared/profiles.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "unbound-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UNBOUND: adapts any website to each person's access needs.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-syntax.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.0"
+  }
+}

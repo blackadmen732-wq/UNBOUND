@@ -1,0 +1,172 @@
+/*
+ * UNBOUND · content/unbound.css
+ *
+ * Every page-wide fix is a class on <html> (set by MORPH), so turning a
+ * feature off is just removing a class: no reload, nothing left behind.
+ * UNBOUND's own panels carry [data-unbound-ui] and are excluded from the
+ * page-wide rules so they always stay readable.
+ *
+ * !important is used on purpose: site styles must not win over a person's
+ * access needs (this mirrors how user style sheets work in CSS cascade).
+ */
+
+/* ---------- Text size / zoom (low vision, older adults) ---------- */
+html.unbound-scale { zoom: var(--unbound-scale, 1.25); }
+
+/* ---------- Bigger targets (hand tremor, low vision, keyboard) ---------- */
+/* 44px follows WCAG 2.5.5 (AAA) and Apple/Google touch guidelines. */
+html.unbound-big-targets :is(a[href], button, input:not([type="hidden"]), select, textarea, summary,
+  [role="button"], [role="link"], [role="checkbox"], [role="radio"], [role="tab"], [role="menuitem"], [data-unbound-fixed~="button"]):not([data-unbound-ui] *) {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  box-sizing: border-box !important;
+}
+html.unbound-big-targets :is(button, input[type="submit"], input[type="button"], input[type="reset"], [role="button"], [data-unbound-fixed~="button"]):not([data-unbound-ui] *) {
+  padding: 10px 16px !important;
+  margin: 4px !important;
+}
+html.unbound-big-targets :is(input[type="checkbox"], input[type="radio"]):not([data-unbound-ui] *) {
+  width: 28px !important; height: 28px !important; min-width: 28px !important; min-height: 28px !important;
+}
+html.unbound-big-targets :is(nav, [role="navigation"]) a[href]:not([data-unbound-ui] *) {
+  display: inline-flex !important; align-items: center !important; padding: 8px 12px !important;
+}
+
+/* ---------- High contrast (low vision) ---------- */
+html.unbound-contrast, html.unbound-contrast body { background: #000 !important; }
+html.unbound-contrast :not([data-unbound-ui]):not([data-unbound-ui] *):not(img):not(video):not(svg):not(svg *) {
+  background-color: #000 !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: #fff !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+html.unbound-contrast a[href]:not([data-unbound-ui] *),
+html.unbound-contrast a[href] *:not([data-unbound-ui] *) { color: #ffeb3b !important; text-decoration: underline !important; }
+html.unbound-contrast :is(button, input, select, textarea, [role="button"]):not([data-unbound-ui] *) { border: 2px solid #fff !important; }
+html.unbound-contrast ::placeholder { color: #ccc !important; opacity: 1 !important; }
+
+/* ---------- One column (low vision, zoom without sideways scrolling) ---------- */
+html.unbound-one-col body { max-width: 68rem !important; margin-left: auto !important; margin-right: auto !important; }
+html.unbound-one-col [data-unbound-stack] { display: block !important; }
+html.unbound-one-col [data-unbound-stack] > * { width: auto !important; max-width: 100% !important; float: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+html.unbound-one-col :is(img, video, iframe, table) { max-width: 100% !important; height: auto; }
+html.unbound-one-col :is(p, li, dd, td) { overflow-wrap: anywhere; }
+
+/* ---------- Reading comfort (dyslexia). Values from WCAG 1.4.12 text spacing. ---------- */
+html.unbound-readable body { background: #fbf6e9 !important; }
+html.unbound-readable :is(p, li, dd, dt, td, th, label, blockquote, h1, h2, h3, h4, h5, h6, span, a):not([data-unbound-ui] *) {
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+  line-height: 1.6 !important;
+  text-align: left !important;
+  font-family: Verdana, Tahoma, "Trebuchet MS", Arial, sans-serif !important;
+  font-style: normal !important;
+}
+html.unbound-readable :is(p, li):not([data-unbound-ui] *) { margin-bottom: 1em !important; max-width: 70ch; }
+html.unbound-readable :is(p, li, span, td):not([data-unbound-ui] *) { color: #1f1f1f !important; }
+
+/* ---------- Focus mode (ADHD, memory and thinking) ---------- */
+html.unbound-focus [data-unbound-hidden] { display: none !important; }
+html.unbound-focus [data-unbound-main] { outline: 3px solid #000 !important; outline-offset: 8px !important; border-radius: 4px; }
+
+/* ---------- Form steps ---------- */
+[data-unbound-step-hidden] { display: none !important; }
+
+/* ---------- Keyboard boost: thick, unmistakable focus outline ---------- */
+html.unbound-keyboard :focus-visible:not([data-unbound-ui] *),
+html.unbound-keyboard [data-unbound-fixed~="button"]:focus:not([data-unbound-ui] *) {
+  outline: 4px solid #000 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 7px #fff !important;
+}
+html.unbound-keyboard.unbound-contrast :focus-visible { outline-color: #ffeb3b !important; box-shadow: 0 0 0 7px #000 !important; }
+html.unbound-keyboard * { scroll-margin: 96px; }
+
+/* ---------- Colour-safe (colour blindness) ---------- */
+html.unbound-color-safe a[href]:not([data-unbound-ui] *) { text-decoration: underline !important; text-underline-offset: 2px; }
+html.unbound-color-safe [aria-invalid="true"]:not([data-unbound-ui] *) { border-style: dashed !important; border-width: 3px !important; }
+.unbound-status { font-weight: 700; margin-right: .35em; }
+.unbound-field-note { display: block; font-weight: 700; margin-top: 4px; }
+
+/* ---------- Calm motion (autism, seizures, vestibular) ---------- */
+html.unbound-calm-motion *, html.unbound-calm-motion *::before, html.unbound-calm-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+html.unbound-calm-motion :is(marquee, blink) { display: none !important; }
+html.unbound-calm-colors body { filter: saturate(0.55) brightness(0.97) !important; }
+
+/* ---------- Plain language ---------- */
+.unbound-plain { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+
+/* =====================================================================
+   UNBOUND's own interface. Black and white to match the brand.
+   ===================================================================== */
+[data-unbound-ui] { all: initial; }
+[data-unbound-ui], [data-unbound-ui] * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+.unbound-skip {
+  position: fixed; top: -100px; left: 12px; z-index: 2147483647;
+  background: #000; color: #fff; padding: 12px 18px; font-size: 18px; font-weight: 700;
+  border: 3px solid #fff; border-radius: 8px; text-decoration: none;
+}
+.unbound-skip:focus { top: 12px; outline: 4px solid #ffeb3b; }
+
+.unbound-live { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.unbound-steps-nav {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  margin: 16px 0; padding: 12px; background: #000; color: #fff; border-radius: 10px; font-size: 16px;
+}
+.unbound-steps-nav button {
+  background: #fff; color: #000; border: 2px solid #fff; border-radius: 8px;
+  font-size: 16px; font-weight: 700; padding: 10px 18px; min-height: 44px; cursor: pointer;
+}
+.unbound-steps-nav button[disabled] { opacity: .4; cursor: default; }
+.unbound-steps-nav .unbound-steps-label { font-weight: 700; flex: 1; font-size: 16px; color: #fff; }
+
+.unbound-badge {
+  position: absolute; z-index: 2147483646; pointer-events: none;
+  background: #000; color: #fff; border: 2px solid #fff; border-radius: 999px;
+  font: 700 13px/1 system-ui, sans-serif; padding: 4px 7px; min-width: 22px; text-align: center;
+}
+
+.unbound-notice {
+  display: block; margin: 8px 0; padding: 10px 14px; background: #000; color: #fff;
+  border-radius: 8px; font-size: 15px; line-height: 1.4;
+}
+.unbound-notice button { all: unset; cursor: pointer; text-decoration: underline; font-weight: 700; margin-left: 8px; color: #fff; }
+
+.unbound-flash {
+  position: fixed; inset: 0; z-index: 2147483645; pointer-events: none;
+  border: 14px solid #ffeb3b; box-shadow: inset 0 0 60px rgba(255, 235, 59, .6);
+}
+
+.unbound-guard {
+  position: fixed; left: 50%; top: 20%; transform: translateX(-50%); z-index: 2147483647;
+  width: min(92vw, 440px); background: #fff; color: #000; border: 4px solid #000; border-radius: 14px;
+  padding: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.45); font-size: 17px;
+}
+.unbound-guard-title { font-size: 20px; font-weight: 800; margin: 0 0 8px; display: block; }
+.unbound-guard-text { margin: 0 0 16px; display: block; line-height: 1.45; }
+.unbound-guard-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.unbound-guard-actions button { font: 700 16px system-ui, sans-serif; padding: 12px 18px; border-radius: 10px; border: 3px solid #000; min-height: 48px; cursor: pointer; }
+.unbound-guard-actions [data-a="yes"] { background: #000; color: #fff; }
+.unbound-guard-actions [data-a="no"] { background: #fff; color: #000; }
+
+.unbound-cmdbar {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2147483647;
+  width: min(94vw, 560px); background: #000; color: #fff; border: 3px solid #fff; border-radius: 14px;
+  padding: 12px; display: flex; gap: 8px; align-items: center; box-shadow: 0 16px 50px rgba(0,0,0,.5);
+}
+.unbound-cmdbar input { flex: 1; font: 600 17px system-ui, sans-serif; padding: 10px 12px; border-radius: 8px; border: 2px solid #fff; background: #111; color: #fff; min-height: 44px; }
+.unbound-cmdbar button { font: 700 15px system-ui, sans-serif; padding: 10px 14px; border-radius: 8px; border: 2px solid #fff; background: #fff; color: #000; min-height: 44px; cursor: pointer; }
+.unbound-cmdbar .unbound-cmd-status { position: absolute; left: 14px; top: -30px; background: #000; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 14px; }
+
+.unbound-reading { background: #ffeb3b !important; color: #000 !important; }

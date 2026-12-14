@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "UNBOUND",
+  "short_name": "UNBOUND",
+  "version": "0.1.0",
+  "description": "Adapts any website to the way you see, hear, move and think.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "UNBOUND",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "js": [
+        "shared/api.js",
+        "shared/profiles.js",
+        "content/atlas.js",
+        "content/prism.js",
+        "content/guard.js",
+        "content/morph.js",
+        "content/bridge.js",
+        "content/echo.js",
+        "content/sync.js",
+        "content/main.js"
+      ],
+      "css": ["content/unbound.css"]
+    }
+  ],
+  "commands": {
+    "toggle-unbound": {
+      "suggested_key": { "default": "Alt+Shift+U" },
+      "description": "Turn UNBOUND on or off for this page"
+    },
+    "open-command-bar": {
+      "suggested_key": { "default": "Alt+Shift+K" },
+      "description": "Open the UNBOUND command bar (type or speak a command)"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/wordmark-white.png", "assets/wordmark-black.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

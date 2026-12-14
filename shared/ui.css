@@ -1,0 +1,54 @@
+/* UNBOUND · shared/ui.css — popup and settings pages. Black and white brand,
+   built to be accessible itself: 44px targets, visible focus, real labels,
+   follows the system light/dark preference and reduced motion. */
+:root {
+  --fg: #000; --bg: #fff; --muted: #555; --line: #000; --card: #f4f4f4;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--fg); background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #fff; --bg: #000; --muted: #bbb; --line: #fff; --card: #161616; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 15px; line-height: 1.4; }
+body.popup { width: 380px; }
+h1, h2 { margin: 0 0 6px; }
+h2 { font-size: 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.brand { display: flex; align-items: center; justify-content: space-between; background: #000; color: #fff; padding: 12px 14px; }
+.brand img { display: block; }
+main { padding: 12px 14px 16px; display: grid; gap: 16px; }
+.hint { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.report { margin: 0 0 8px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; font-weight: 600; }
+.row { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; }
+.row-label { display: block; font-weight: 700; margin-bottom: 4px; }
+input[type="checkbox"] { width: 22px; height: 22px; accent-color: #000; margin: 0; flex: none; }
+@media (prefers-color-scheme: dark) { input[type="checkbox"] { accent-color: #fff; } }
+input[type="range"] { width: 100%; min-height: 44px; accent-color: currentColor; }
+.switch { display: flex; align-items: center; gap: 8px; font-weight: 700; min-height: 44px; cursor: pointer; }
+.switch input { accent-color: #fff; }
+.profiles { display: grid; gap: 8px; }
+.profile { display: grid; grid-template-columns: 26px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center;
+  padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; min-height: 56px; background: var(--card); }
+.profile input { grid-row: 1 / span 2; }
+.profile .p-name { font-weight: 700; }
+.profile .p-hint { color: var(--muted); font-size: 13px; }
+.profile:has(input:checked) { background: var(--fg); color: var(--bg); }
+.profile:has(input:checked) .p-hint { color: var(--bg); opacity: .8; }
+.actions { display: grid; gap: 8px; }
+button { font: inherit; font-weight: 700; min-height: 44px; padding: 10px 14px; border-radius: 10px; border: 2px solid var(--line);
+  background: var(--bg); color: var(--fg); cursor: pointer; text-align: left; }
+button.primary { background: var(--fg); color: var(--bg); }
+:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+.brand :focus-visible { outline-color: #fff; }
+
+/* Settings page */
+body.options main { max-width: 860px; margin: 0 auto; padding: 24px; gap: 28px; }
+body.options .brand { padding: 18px 24px; }
+.features { display: grid; gap: 6px; }
+.feature { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; min-height: 48px; cursor: pointer; }
+.feature .part { font-size: 12px; font-weight: 800; letter-spacing: .06em; border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+.feature .src { font-size: 12px; color: var(--muted); }
+.cols { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+ul.sites { padding-left: 18px; }

@@ -1,0 +1,94 @@
+<!doctype html>
+<!--
+  UNBOUND test page: a made-up clinic booking site, built WITH barriers on
+  purpose so every UNBOUND fix has something to act on. It copies common
+  real-world mistakes: div "buttons", unlabeled fields, images without alt
+  text, low-contrast text, colour-only errors, an autoplay video without
+  captions, sticky promos, jargon, and content that appears after loading.
+  Nothing on this page sends data anywhere.
+
+  Open it as is to see the "before". With the extension installed, it is
+  the "after". Or add ?demo to the address to try UNBOUND without
+  installing it (the demo bar at the top loads the engine into the page).
+-->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riverside Clinic · Book a visit</title>
+  <style>
+    body { font-family: Georgia, serif; margin: 0; color: #333; background: #fff; }
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 8px 20px; background: #e9eef3; }
+    .top .menu span { margin: 0 6px; font-size: 12px; cursor: pointer; color: #8aa; }
+    .wrap { display: grid; grid-template-columns: 1fr 280px; gap: 24px; padding: 20px; }
+    .lead { color: #aaa; font-size: 14px; }
+    .hero { display: flex; gap: 16px; align-items: center; }
+    .btn { display: inline-block; background: #2a9d8f; color: #e8f7f5; padding: 3px 6px; font-size: 12px; cursor: pointer; border-radius: 3px; }
+    .icon-btn { width: 18px; height: 18px; display: inline-block; cursor: pointer; background: #ccc; border-radius: 50%; }
+    form .rowf { margin: 8px 0; }
+    input, select { font-size: 13px; padding: 2px; }
+    .error { border: 2px solid #e63946 !important; }
+    .msg-error { color: #e63946; font-size: 12px; }
+    .msg-ok { color: #2a9d8f; font-size: 12px; }
+    .sidebar { background: #fafafa; padding: 12px; }
+    .promo { position: fixed; bottom: 0; left: 0; right: 0; background: #ffb703; padding: 10px; text-align: center; animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: .4; } }
+    .spinner { width: 24px; height: 24px; border: 3px solid #ccc; border-top-color: #2a9d8f; border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    label.req::after { content: ""; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <img src="images/riverside-logo.png" width="120" height="32">
+    <div class="menu"><span onclick="location.hash='#services'">Services</span><span onclick="location.hash='#doctors'">Doctors</span><span onclick="location.hash='#contact'">Contact</span></div>
+  </div>
+
+  <div class="wrap">
+    <div class="content">
+      <div style="font-size: 28px; font-weight: bold">Book a visit</div>
+      <p class="lead">Please complete the form below prior to your appointment. In accordance with our policy, you must obtain a referral and submit it to commence treatment. Approximately 15 minutes is required.</p>
+
+      <div class="hero">
+        <video src="media/welcome.mp4" autoplay muted loop width="240" height="135"></video>
+        <div class="spinner"></div>
+      </div>
+
+      <form id="booking" action="#" onsubmit="event.preventDefault(); document.getElementById('result').innerHTML='<div role=\'alert\'>Thanks! Your visit request was received.</div>';">
+        <div class="rowf">Full name <input type="text" name="fullname" required></div>
+        <div class="rowf"><input type="email" name="email" placeholder="Email"></div>
+        <div class="rowf">City <input type="text" name="city"></div>
+        <div class="rowf"><label class="req">Date of visit *</label> <input type="date" name="visit_date"></div>
+        <div class="rowf">Reason <select name="reason"><option>Check-up</option><option>Follow-up</option><option>New problem</option></select></div>
+        <div class="rowf">Insurance member ID <input type="text" name="member_id" class="error" aria-invalid="true"><span class="msg-error">!</span></div>
+        <div class="rowf">Card number <input type="text" name="card_number" autocomplete="cc-number"></div>
+        <div class="rowf">Create password <input type="password" name="password"></div>
+        <div class="rowf"><span class="msg-ok">●</span> Referral uploaded</div>
+        <div class="rowf"><button type="submit" style="font-size:11px;padding:1px 4px">Pay deposit and book</button></div>
+      </form>
+      <div id="result"></div>
+
+      <p>Need help? <span class="btn" onclick="alert('Calling the clinic')">Call us</span> <span class="icon-btn" onclick="window.scrollTo(0,0)"></span></p>
+    </div>
+
+    <aside class="sidebar">
+      <img src="images/ad-vitamins.gif" width="240">
+      <p style="color:#bbb">Sponsored: discover 10 vitamins doctors don't want you to know about.</p>
+      <div class="newsletter">Join our newsletter <input type="text" name="newsletter_email"></div>
+    </aside>
+  </div>
+
+  <div class="promo">Flu shots now available! Book today!</div>
+
+  <script>
+    // Content that appears after load, like real single-page apps.
+    setTimeout(function () {
+      var n = document.createElement('div');
+      n.className = 'rowf';
+      n.innerHTML = '<div class="msg-error">Your session expires soon</div><span class="btn" onclick="this.parentNode.remove()">Stay signed in</span>';
+      document.querySelector('.content').appendChild(n);
+    }, 1500);
+  </script>
+  <script src="demo-harness.js"></script>
+</body>
+</html>
